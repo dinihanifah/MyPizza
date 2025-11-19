@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pizza Sales Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <script src="libs/chart.min.js"></script>
+
+</head>
+<body>
+ 
+  <nav class="navbar">
+  <img src="img/logo.png" class="nav-logo" alt="logo">
+
+    <div class="nav-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <ul class="nav-menu">
+      <li><a href="#category">Pizza Category</a></li>
+      <li><a href="#dashboard">Dashboard</a></li>
+      <li><a href="#description">Description</a></li>
+    </ul>
+
+  </nav>
+
+
+  <div class="hero-section">
+      <div class="hero-text">
+        <h1>MyPizza Sales Dashboard 2015</h1>
+        <p>Displaying a summary of the company's sales during 2015
+           through graphs and structured data. This dashboard helps 
+           to understand trends, best-selling product categories, 
+           and revenue growth to support performance evaluation and 
+           strategic decision-making.
+        </p>
+      </div>
+  </div>
+
+
+  <div class="box-wrapper">
+    <div class="carousel-container" id="category">
+        <h2>Pizza Category</h2>
+        
+        <div class="carousel-track">
+            <div class="carousel-item"><img src="img/1.png"></div>
+            <div class="carousel-item"><img src="img/2.png"></div>
+            <div class="carousel-item"><img src="img/3.png"></div>
+            <div class="carousel-item"><img src="img/4.png"></div>
+        </div>
+
+        <div class="carousel-controls">
+            <button class="carousel-btn prev">❮</button>
+            <button class="carousel-btn next">❯</button>
+        </div>
+    </div>
+  </div>
+
+
+<div class="box-wrapper">
+    <div class="container" id="dashboard">
+      <h2>🍕 Pizza Sales Dashboard</h2>
+
+      <div class="filters">
+        <label>Start Month:</label>
+        <select id="startMonth">
+          <option value="">All</option>
+          <option>Jan</option><option>Feb</option><option>Mar</option>
+          <option>Apr</option><option>May</option><option>Jun</option>
+          <option>Jul</option><option>Aug</option><option>Sep</option>
+          <option>Okt</option><option>Nov</option><option>Dec</option>
+        </select>
+
+        <label>End Month:</label>
+        <select id="endMonth">
+          <option value="">All</option>
+          <option>Jan</option><option>Feb</option><option>Mar</option>
+          <option>Apr</option><option>May</option><option>Jun</option>
+          <option>Jul</option><option>Aug</option><option>Sep</option>
+          <option>Okt</option><option>Nov</option><option>Dec</option>
+        </select>
+
+        <label>Category:</label>
+        <select id="categoryFilter">
+          <option value="all">All</option>
+          <option>Classic</option><option>Veggie</option>
+          <option>Chicken</option><option>Supreme</option>
+        </select>
+
+        <button id="applyFilter">Apply</button>
+        <button id="resetFilter" class="reset">Reset</button>
+      </div>
+
+      <div class="kpi-section">
+        <div class="kpi-card">
+          <h4>Total Revenue</h4>
+          <p id="kpiRevenue">$0</p>
+        </div>
+
+        <div class="kpi-card">
+          <h4>Total Sales</h4>
+          <p id="kpiSales">0 pcs</p>
+        </div>
+
+        <div class="kpi-card">
+          <h4>Total Orders</h4>
+          <p id="kpiOrders">0 orders</p>
+        </div>
+
+        <div class="kpi-card">
+          <h4>Best Seller</h4>
+          <p id="kpiBest">-</p>
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <div class="chart full">
+          <canvas id="revenueChart"></canvas>
+        </div>
+
+        <div class="chart-row">
+          <div class="chart half">
+            <canvas id="categoryChart"></canvas>
+          </div>
+          <div class="chart half">
+            <canvas id="salesChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <section class="table-section">
+        <h3>Ringkasan Penjualan per Pizza</h3>
+        <table id="pizzaTable">
+          <thead>
+            <tr>
+              <th>Pizza Name</th>
+              <th>Total Sales</th>
+              <th>Total Revenue</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+
+        <div class="pagination">
+          <button id="prevPage">Prev</button>
+          <span id="pageIndicator">Page 1</span>
+          <button id="nextPage">Next</button>
+        </div>
+      </section>
+    </div>
+</div>
+  <div class="hero-section-2" id="description">
+    <div class="hero-overlay-2"></div>
+    <div class="hero-text-2">
+      <h2>📊 2015 Pizza Sales Summary</h2>
+      <p>
+        During 2015, sales showed a fluctuating pattern with month X 
+        as the peak of the highest sales increase, while month Y recorded
+        the lowest sales. Of all categories, category Z was the most popular 
+        and contributed the most to total revenue. Overall, sales performance 
+        showed a stable trend with increases in certain periods influenced by 
+        consumer demand and promotional strategies.
+      </p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="libs/anime.min.js"></script>
+
+  <script>
+    anime({
+        targets: '.pizza-img',
+        opacity: [0, 1],
+        translateY: [30, 0],
+        duration: 800,
+        easing: 'easeOutExpo',
+        delay: anime.stagger(150)
+    });
+  </script>
+
+  <footer class="footer">
+    <p>© 2025 Pizza Dashboard | Data Visualization by Dini</p>
+  </footer>
+
+  <script src="libs/chart.min.js"></script>
+  <script src="libs/anime.min.js"></script>
+  <script src="script.js"></script>
+
+
+  <script>
+    const toggle = document.querySelector('.nav-toggle');
+    const menu = document.querySelector('.nav-menu');
+
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('show');
+      toggle.classList.toggle('active'); // animasi X
+    });
+  </script>
+
+</body>
+</html>
+
+
+
+
+
